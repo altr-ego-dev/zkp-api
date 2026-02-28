@@ -1,25 +1,15 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { VerifySnarkDto } from '../dto/request/verify-snark.dto';
 import * as snarkjs from 'snarkjs';
-import vkey from 'zkp-artifacts/snark/verification-key';
+import vkey from '@altr-ego-dev/zkp-artifacts/snark/vkey';
 import { VerificationResponseDto } from '../dto/response/verify-response.dto';
 import { VerificationFailReason } from '../../../models/enums/verification-fail-reason.enum';
 import { VerificationProtocol } from '../../../models/enums/verification-protocol.enum';
 import { GenerateSnarkProofDto } from '../dto/request/generate-stark-proof.dto';
 import { SnarkProofResponseDto } from '../dto/response/snark-proof-response.dto';
-import path from 'path';
 
 @Injectable()
 export class SnarkVerificationService {
-  private readonly wasmPath = path.resolve(
-    __dirname,
-    '../../../../node_modules/zkp-artifacts/compiled/snark/age-verifier_js/age-verifier.wasm',
-  );
-  private readonly zkeyPath = path.resolve(
-    __dirname,
-    '../../../../node_modules/zkp-artifacts/compiled/snark/age-verifier_final.zkey',
-  );
-
   async verify(dto: VerifySnarkDto): Promise<VerificationResponseDto> {
     let isCryptoValid: boolean;
     let verificationTimeMs: number;
@@ -82,11 +72,12 @@ export class SnarkVerificationService {
     };
 
     try {
-      return await snarkjs.groth16.fullProve(
-        input,
-        this.wasmPath,
-        this.zkeyPath,
-      );
+      const zkeyPath =
+        require.resolve('@altr-ego-dev/zkp-artifacts/snark/zkey');
+      const wasmPath =
+        require.resolve('@altr-ego-dev/zkp-artifacts/snark/wasm');
+
+      return await snarkjs.groth16.fullProve(input, wasmPath, zkeyPath);
     } catch (e) {
       console.error(e);
       throw new InternalServerErrorException(`Proof generation failed: ${e}`);
