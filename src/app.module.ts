@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
+import { VerifyModule } from './modules/verify/verify.module';
 
 @Module({
-  imports: [],
+  imports: [VerifyModule],
 })
 export class AppModule {}
