@@ -47,7 +47,7 @@ export class SnarkVerificationService {
         valid: false,
         reason: VerificationFailReason.INVALID_PROOF,
         protocol: VerificationProtocol.SNARK,
-      } as VerificationResponseDto;
+      };
     }
 
     // The cryptographic proof is integral,
@@ -67,7 +67,7 @@ export class SnarkVerificationService {
       protocol: VerificationProtocol.SNARK,
       verificationTimeMs,
       proofSizeBytes,
-    } as VerificationResponseDto;
+    };
   }
 
   async generateProof(
