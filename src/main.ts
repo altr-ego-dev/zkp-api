@@ -3,7 +3,6 @@ import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { NestExpressApplication } from '@nestjs/platform-express';
-import { join } from 'path';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -32,17 +31,16 @@ async function bootstrap() {
     .addTag('verify')
     .build();
 
-  app.useStaticAssets(
-    join(process.cwd(), 'node_modules', 'swagger-ui-express', 'static'),
-    { prefix: '/swagger-static' },
-  );
-
   SwaggerModule.setup('/', app, SwaggerModule.createDocument(app, config), {
     customJs: [
-      '/swagger-static/swagger-ui-bundle.js',
-      '/swagger-static/swagger-ui-standalone-preset.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-bundle.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone-preset.min.js',
     ],
-    customCssUrl: '/swagger-static/swagger-ui.css',
+    customCssUrl: [
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui.min.css',
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone-preset.min.css',
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui.css',
+    ],
   });
 
   const port = process.env.PORT ?? 3000;
