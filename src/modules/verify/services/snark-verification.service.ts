@@ -5,7 +5,7 @@ import vkey from '@altr-ego-dev/zkp-artifacts/snark/vkey';
 import { VerificationResponseDto } from '../dto/response/verify-response.dto';
 import { VerificationFailReason } from '../../../models/enums/verification-fail-reason.enum';
 import { VerificationProtocol } from '../../../models/enums/verification-protocol.enum';
-import { GenerateSnarkProofDto } from '../dto/request/generate-stark-proof.dto';
+import { GenerateProofDto } from '../dto/request/generate-proof.dto';
 import { SnarkProofResponseDto } from '../dto/response/snark-proof-response.dto';
 
 @Injectable()
@@ -60,9 +60,7 @@ export class SnarkVerificationService {
     };
   }
 
-  async generateProof(
-    dto: GenerateSnarkProofDto,
-  ): Promise<SnarkProofResponseDto> {
+  async generateProof(dto: GenerateProofDto): Promise<SnarkProofResponseDto> {
     const now = new Date();
     const input = {
       ...dto,

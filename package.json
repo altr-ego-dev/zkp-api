@@ -22,7 +22,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@altr-ego-dev/zkp-artifacts": "^1.0.1",
+    "@altr-ego-dev/zkp-artifacts": "^1.1.0",
     "@guildofweavers/genstark": "^0.7.6",
     "@nestjs/common": "^11.0.1",
     "@nestjs/core": "^11.0.1",

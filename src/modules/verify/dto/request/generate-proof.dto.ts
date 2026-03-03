@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsInt, Max, Min } from 'class-validator';
 
-export class GenerateSnarkProofDto {
+export class GenerateProofDto {
   @ApiProperty({ example: 1990 })
   @IsInt()
   @Min(1900)
