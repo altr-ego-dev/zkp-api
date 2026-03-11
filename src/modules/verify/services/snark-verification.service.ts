@@ -2,7 +2,7 @@ import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { VerifySnarkDto } from '../dto/request/verify-snark.dto';
 import * as snarkjs from 'snarkjs';
 import vkey from '@altr-ego-dev/zkp-artifacts/snark/vkey';
-import { VerificationResponseDto } from '../dto/response/verify-response.dto';
+import { VerificationResponseDto } from '../dto/response/verification-response.dto';
 import { VerificationFailReason } from '../../../models/enums/verification-fail-reason.enum';
 import { VerificationProtocol } from '../../../models/enums/verification-protocol.enum';
 import { GenerateProofDto } from '../dto/request/generate-proof.dto';

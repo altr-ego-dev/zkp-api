@@ -26,7 +26,7 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle('ZKP Verification API')
     .setDescription(
-      'Verification endpoints for zk-SNARK, zk-STARK, and plain data comparison',
+      'Verification endpoints for zk-SNARK, zk-STARK, and legacy data comparison',
     )
     .setVersion('0.1')
     .addTag('verify')

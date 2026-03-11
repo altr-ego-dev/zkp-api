@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { PlainVerificationService } from '../services/plain-verification.service';
+import { LegacyVerificationService } from '../services/legacy-verification.service';
 
-describe('PlainVerificationService', () => {
-  let service: PlainVerificationService;
+describe('LegacyVerificationService', () => {
+  let service: LegacyVerificationService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [PlainVerificationService],
+      providers: [LegacyVerificationService],
     }).compile();
 
-    service = module.get<PlainVerificationService>(PlainVerificationService);
+    service = module.get<LegacyVerificationService>(LegacyVerificationService);
   });
 
   it('should be defined', () => {

@@ -8,7 +8,7 @@ import {
 import { GenerateProofDto } from '../dto/request/generate-proof.dto';
 import { VerifyStarkDto } from '../dto/request/verify-stark.dto';
 import { StarkProofResponseDto } from '../dto/response/stark-proof-response.dto';
-import { VerificationResponseDto } from '../dto/response/verify-response.dto';
+import { VerificationResponseDto } from '../dto/response/verification-response.dto';
 import { VerificationProtocol } from '../../../models/enums/verification-protocol.enum';
 import { VerificationFailReason } from '../../../models/enums/verification-fail-reason.enum';
 
