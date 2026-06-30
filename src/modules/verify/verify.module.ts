@@ -11,5 +11,10 @@ import { LegacyVerificationService } from './services/legacy-verification.servic
     StarkVerificationService,
     LegacyVerificationService,
   ],
+  exports: [
+    SnarkVerificationService,
+    StarkVerificationService,
+    LegacyVerificationService,
+  ],
 })
 export class VerifyModule {}
