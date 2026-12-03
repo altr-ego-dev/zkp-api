@@ -13,10 +13,32 @@ export interface User {
   created_at: string;
 }
 
-export type PublicUser = Omit<User, 'password_hash'>;
+/**
+ * The user as the API returns it: camelCase, without `password_hash`.
+ * Fields are listed explicitly, so a new column never leaks into responses by accident.
+ */
+export interface PublicUser {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  ageVerified: boolean;
+  protocol: VerificationProtocol | null;
+  proof: unknown;
+  verifiedAt: string | null;
+  createdAt: string;
+}
 
 export function toPublicUser(user: User): PublicUser {
-  const publicUser: PublicUser & { password_hash?: string } = { ...user };
-  delete publicUser.password_hash;
-  return publicUser;
+  return {
+    id: user.id,
+    email: user.email,
+    firstName: user.first_name,
+    lastName: user.last_name,
+    ageVerified: user.age_verified,
+    protocol: user.protocol,
+    proof: user.proof,
+    verifiedAt: user.verified_at,
+    createdAt: user.created_at,
+  };
 }
