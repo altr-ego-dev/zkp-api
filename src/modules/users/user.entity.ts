@@ -6,6 +6,7 @@ export interface User {
   password_hash: string;
   first_name: string;
   last_name: string;
+  country: string;
   age_verified: boolean;
   protocol: VerificationProtocol | null;
   proof: unknown;
@@ -22,6 +23,7 @@ export interface PublicUser {
   email: string;
   firstName: string;
   lastName: string;
+  country: string;
   ageVerified: boolean;
   protocol: VerificationProtocol | null;
   proof: unknown;
@@ -35,6 +37,7 @@ export function toPublicUser(user: User): PublicUser {
     email: user.email,
     firstName: user.first_name,
     lastName: user.last_name,
+    country: user.country,
     ageVerified: user.age_verified,
     protocol: user.protocol,
     proof: user.proof,

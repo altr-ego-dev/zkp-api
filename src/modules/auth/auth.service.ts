@@ -34,6 +34,7 @@ export class AuthService {
       passwordHash,
       firstName: dto.firstName,
       lastName: dto.lastName,
+      country: dto.country,
     });
 
     return this.buildResponse(user);

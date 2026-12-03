@@ -13,6 +13,7 @@ interface CreateUserInput {
   passwordHash: string;
   firstName: string;
   lastName: string;
+  country: string;
 }
 
 @Injectable()
@@ -55,6 +56,7 @@ export class UsersService {
         password_hash: input.passwordHash,
         first_name: input.firstName,
         last_name: input.lastName,
+        country: input.country,
       })
       .select('*')
       .single<User>();
