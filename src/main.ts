@@ -10,8 +10,9 @@ async function bootstrap() {
 
   // Enable CORS
   app.enableCors({
-    origin: process.env.ALLOWED_ORIGIN ?? 'http://localhost:5173',
-    methods: ['GET', 'POST'],
+    origin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+    credentials: false,
+    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
@@ -29,7 +30,10 @@ async function bootstrap() {
       'Verification endpoints for zk-SNARK, zk-STARK, and legacy data comparison',
     )
     .setVersion('0.1')
+    .addTag('auth')
+    .addTag('users')
     .addTag('verify')
+    .addBearerAuth()
     .build();
 
   app.useStaticAssets(join(process.cwd(), 'public', 'swagger'), {

@@ -7,10 +7,24 @@ import { VerificationFailReason } from '../../../models/enums/verification-fail-
 import { VerificationProtocol } from '../../../models/enums/verification-protocol.enum';
 import { GenerateProofDto } from '../dto/request/generate-proof.dto';
 import { SnarkProofResponseDto } from '../dto/response/snark-proof-response.dto';
+import { isProofDateCurrent } from '../../../helpers/proof.helper';
 
 @Injectable()
 export class SnarkVerificationService {
   async verify(dto: VerifySnarkDto): Promise<VerificationResponseDto> {
+    // Public signals: [isValid, currentYear, currentMonth, currentDay]
+    const [, year, month, day] = dto.publicSignals.map(Number);
+    if (
+      dto.publicSignals.length !== 4 ||
+      !isProofDateCurrent(year, month, day)
+    ) {
+      return {
+        valid: false,
+        reason: VerificationFailReason.INVALID_DATE,
+        protocol: VerificationProtocol.SNARK,
+      };
+    }
+
     let isCryptoValid: boolean;
     let verificationTimeMs: number;
 
