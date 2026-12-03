@@ -1,7 +1,8 @@
+import { ClientTimingDto } from './client-timing.dto';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsInt, Max, Min } from 'class-validator';
 
-export class VerifyLegacyDto {
+export class VerifyLegacyDto extends ClientTimingDto {
   @ApiProperty({ example: 1990 })
   @IsInt()
   @Min(1900)

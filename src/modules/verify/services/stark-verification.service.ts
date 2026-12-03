@@ -11,6 +11,7 @@ import { StarkProofResponseDto } from '../dto/response/stark-proof-response.dto'
 import { VerificationResponseDto } from '../dto/response/verification-response.dto';
 import { VerificationProtocol } from '../../../models/enums/verification-protocol.enum';
 import { VerificationFailReason } from '../../../models/enums/verification-fail-reason.enum';
+import { isProofDateCurrent } from '../../../helpers/proof.helper';
 
 @Injectable()
 export class StarkVerificationService {
@@ -56,6 +57,16 @@ export class StarkVerificationService {
   }
 
   verify(dto: VerifyStarkDto): VerificationResponseDto {
+    if (
+      !isProofDateCurrent(dto.currentYear, dto.currentMonth, dto.currentDay)
+    ) {
+      return {
+        valid: false,
+        reason: VerificationFailReason.INVALID_DATE,
+        protocol: VerificationProtocol.STARK,
+      };
+    }
+
     const currentDate = {
       year: dto.currentYear,
       month: dto.currentMonth,

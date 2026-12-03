@@ -1,7 +1,8 @@
+import { ClientTimingDto } from './client-timing.dto';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsInt, IsString, Min } from 'class-validator';
 
-export class VerifyStarkDto {
+export class VerifyStarkDto extends ClientTimingDto {
   @ApiProperty({
     description: 'Base64-encoded STARK proof',
     example: '<base64 string from generate-proof endpoint>',

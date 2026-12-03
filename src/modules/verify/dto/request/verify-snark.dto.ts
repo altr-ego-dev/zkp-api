@@ -1,3 +1,4 @@
+import { ClientTimingDto } from './client-timing.dto';
 import { IsArray, IsNotEmpty, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
@@ -19,7 +20,7 @@ export class SnarkProofDto {
   curve: string;
 }
 
-export class VerifySnarkDto {
+export class VerifySnarkDto extends ClientTimingDto {
   @ApiProperty({
     example: {
       pi_a: [
